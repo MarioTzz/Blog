@@ -13,17 +13,29 @@ onUnmounted(() => dispose?.())
 </template>
 
 <style scoped>
+/* Only the lower 67.5% of the 3:1 print contains ink. */
+:global(#app:has(> .landscape)) {
+  --print-width: max(100vw, min(184vw, 720px));
+  --print-align: .22;
+  padding-bottom: calc(var(--print-width) * .225 + 10px);
+}
+/* On short laptop screens the curl fits alongside the text column. */
+@media (min-width: 75rem) and (max-height: 54rem) {
+  :global(#app:has(> .landscape)) {
+    --print-width: max(100vw, 75vw + 32rem);
+    --print-align: 1;
+    padding-bottom: calc(var(--print-width) * .1 + 12px);
+  }
+}
 .landscape {
   position: absolute;
   inset: auto 0 0;
   width: 100%;
-  height: clamp(148px, min(24svh, 18vw), 360px);
+  height: calc(var(--print-width) / 3);
   z-index: -1;
   pointer-events: none;
-  color: var(--ink);
-  background: var(--paper);
 }
-@media (max-width: 767px) {
-  .landscape { height: clamp(102px, 15.5svh, 162px) }
+.landscape:not([data-ready]) {
+  background: url('../assets/kanagawa.webp') calc(var(--print-align) * 100%) bottom / var(--print-width) auto no-repeat;
 }
 </style>
