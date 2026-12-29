@@ -1,0 +1,153 @@
+:root {
+  color-scheme: light;
+  --paper: light-dark(#fff, #101113);
+  --ink: light-dark(#111113, #f6f6f7);
+  --text: light-dark(#27272b, #d3d3d7);
+  --muted: light-dark(#707075, #a0a0a6);
+  --rule: light-dark(#d4d4d8, #424346);
+  --show-light: block;
+  --show-dark: none;
+  --page-space: clamp(22px, 4vw, 60px);
+  font-family: 'Inter Variable', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  font-size: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+  background: var(--paper);
+  color: var(--text);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --show-light: none;
+  --show-dark: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --show-light: none;
+    --show-dark: block;
+  }
+}
+* { box-sizing: border-box }
+body, h1, h2, p, ul { margin: 0 }
+body { font-size: .9375rem }
+#app { min-height: 100svh; position: relative; isolation: isolate; padding-bottom: clamp(125px, 18svh, 252px) }
+button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0; color: inherit }
+a { color: inherit; text-decoration: none }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; border-radius: 2px }
+main:focus { outline: 0 }
+::selection { background: #92929944 }
+.skip { position: fixed; left: 12px; top: -100px; background: var(--paper); padding: 10px; z-index: 2 }
+.skip:focus { top: 12px }
+.masthead { height: 90px; padding: 0 clamp(26px, 3vw, 56px); color: var(--ink) }
+.brand { display: block; width: 6.75rem }
+.navigation { gap: 1.75rem; letter-spacing: -.02em }
+.navigation a, .navigation button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  opacity: .76;
+  transition: opacity .2s;
+}
+.navigation a:is(:hover, :focus-visible, .router-link-active), .navigation button:is(:hover, :focus-visible) { opacity: 1 }
+.navigation i { font-size: 1.25rem }
+.navigation a span + i { display: none }
+.navigation button { margin: 0 -8px; padding: 0 8px }
+.column {
+  width: min(65ch, 100% - 2 * var(--page-space));
+  margin-inline: auto;
+  line-height: 1.9;
+}
+main.column { padding-top: clamp(32px, calc(16svh - 90px), 112px) }
+h1 { color: var(--ink); font-weight: 795; font-size: 2rem; line-height: 1.14; letter-spacing: -.045em; margin-bottom: .6em }
+h2 { color: var(--ink); font-size: 1.125rem; line-height: 1.45; font-weight: 730; letter-spacing: -.02em }
+main a {
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .23em;
+  text-decoration-color: color-mix(in srgb, currentColor 58%, transparent);
+  transition: text-decoration-color .2s;
+}
+main a:hover { text-decoration-color: currentColor }
+main i {
+  display: inline-block;
+  width: 1.16em;
+  height: 1.16em;
+  vertical-align: -.18em;
+  margin-right: .33em;
+}
+main i.i-logos-vite-icon { width: 1.04em; height: 1.1em }
+main i.i-ri-arrow-right-up-line { margin: 0 0 0 .16em; width: 1em; height: 1em; vertical-align: -.12em }
+.home h1 { font-size: 2.25rem; margin-bottom: .55em; letter-spacing: -.033em }
+.intro a { white-space: nowrap; display: inline-block; line-height: 1.45 }
+.intro .phrase { display: inline-block; max-width: 100% }
+.intro p + p, .latest { margin-top: 1.25em }
+.intro p + p { line-height: 2.24 }
+.latest a { margin-left: .36em }
+.socials { margin-top: 2em }
+.socials::before { content: ''; display: block; width: 12.5em; height: 1px; background: var(--rule); margin-bottom: 1.34em }
+.socials h2 { margin-bottom: .43em }
+.socials a { display: inline-flex; align-items: center }
+.socials a i { margin-right: .44em; font-size: 1.08em }
+footer.column { margin-top: 2.15em; color: var(--muted); line-height: 1.5 }
+footer.column small { font-size: .75rem }
+.listing ul { list-style: none; padding: 0 }
+.listing li { margin: 2em 0 }
+.listing p { margin: .4em 0 0 }
+.listing .related, time, .back { font-size: .87em; color: var(--muted) }
+.article h1 { font-size: 1.75rem; line-height: 1.35; letter-spacing: -.02em; margin-bottom: .22em; text-wrap: balance }
+.article .markdown-body { margin: 2em 0 }
+.article p { margin-block: 1em }
+.article h2 { margin-top: 1.8em }
+.article pre { padding: 1em; overflow-x: auto; border: 1px solid var(--rule); font-size: .83em; line-height: 1.75; border-radius: 8px }
+.article code { font-family: 'SFMono-Regular', Consolas, monospace }
+.article :not(pre) > code { padding: .08em .24em; background: #8882; font-size: .93em; border-radius: 3px }
+:root[data-theme="dark"] .shiki, :root[data-theme="dark"] .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .shiki, :root:not([data-theme="light"]) .shiki span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+}
+.replay { margin: 1.5em auto; width: 10em; text-align: center; display: block }
+.replay span { color: var(--muted); font-size: .8em }
+@media (prefers-reduced-motion: no-preference) {
+  .flow-in { animation: appear .55s ease-out backwards }
+  .intro { animation-delay: .07s }
+  .latest { animation-delay: .14s }
+  .socials { animation-delay: .21s }
+  @keyframes appear {
+    from { opacity: 0; transform: translateY(7px) }
+    to { opacity: 1; transform: none }
+  }
+}
+@media (max-width: 767px) {
+  .masthead { height: 74px; padding: 0 14px 0 20px }
+  .brand { width: 86px }
+  .navigation { gap: 0 }
+  .navigation a, .navigation button { width: 44px; margin: 0; padding: 0 }
+  .navigation a span { display: none }
+  .navigation a span + i { display: inline-block }
+  main.column { padding-top: clamp(26px, 5svh, 60px) }
+  .home h1 { font-size: 2rem; margin-bottom: .64em }
+  .intro p + p { line-height: 2.08; text-wrap: pretty }
+  .socials { margin-top: 1.8em }
+  .socials::before { margin-bottom: 1.2em; width: 10em }
+  footer.column { margin-top: 1.75em }
+}
+
+@media (max-width: 480px) {
+  .intro p { text-wrap: balance }
+  .latest a { display: inline-block; max-width: 100%; text-wrap: balance }
+  .article h1 { font-size: clamp(1.375rem, 6.5vw, 1.625rem) }
+}
+@media (max-width: 359px) {
+  .intro p:first-child br { display: none }
+  .intro p:first-child { text-wrap: pretty }
+  .latest a { margin-left: 0 }
+}
