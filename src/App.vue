@@ -52,6 +52,8 @@ useHead(() => {
     </article>
     <RouterView v-else />
   </main>
-  <footer class="column"><small>© {{ site.year }} {{ site.author }}</small></footer>
+  <footer class="column">
+    <small>© {{ site.year }} {{ site.author }}</small>
+  </footer>
   <Landscape v-if="home" />
 </template>

@@ -15,13 +15,17 @@ declare module 'vue-router' {
 }
 
 export function usePosts() {
-  return useRouter().getRoutes()
-    .flatMap(({ path, meta }) => meta.article ? [{ ...meta.article, path }] : [])
+  return useRouter()
+    .getRoutes()
+    .flatMap(({ path, meta }) => (meta.article ? [{ ...meta.article, path }] : []))
     .sort((a, b) => b.date.localeCompare(a.date))
 }
 
 export function formatDate(iso: string) {
   return new Intl.DateTimeFormat('zh-CN', {
-    timeZone: 'Asia/Shanghai', year: 'numeric', month: 'long', day: 'numeric',
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
   }).format(new Date(iso))
 }

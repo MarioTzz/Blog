@@ -1,17 +1,15 @@
 <!doctype html>
 <html lang="zh-CN">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="color-scheme" content="light dark">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="alternate" type="application/rss+xml" href="/feed.xml">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script>
       // Resolve the saved theme before first paint, including on a direct article visit.
       try {
         const theme = localStorage.getItem('jazzen:theme')
-        if (theme === 'dark' || theme === 'light')
-          document.documentElement.dataset.theme = theme
+        if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme
       } catch {}
     </script>
   </head>

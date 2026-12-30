@@ -13,6 +13,19 @@ pnpm dev
 
 打开 [本地首页](http://127.0.0.1:3333/)。运行 `pnpm build` 做类型检查并生成静态文件到 `dist/`，用 `pnpm preview` 预览构建结果。
 
+## 仓库检查
+
+提交前运行 `pnpm check`，依次执行以下检查。任一步失败时，可单独运行对应命令排查。
+
+| 命令 | 检查内容 |
+| --- | --- |
+| `pnpm format:check` | 用 Prettier 检查代码格式。运行 `pnpm format` 可自动整理，跳过 Markdown 和 pnpm 锁文件。 |
+| `pnpm lint` | 用 ESLint 检查 JavaScript、TypeScript 和 Vue 组件。 |
+| `pnpm test` | 用 Vitest 验证文章发布、元数据校验、排序和日期显示。 |
+| `pnpm build` | 运行类型检查并构建静态站点。 |
+
+推送到 `main` 或创建、更新 PR 时，[GitHub Actions](.github/workflows/check.yml) 会使用锁文件安装依赖并运行 `pnpm check`。部署仍由 Vercel 负责。
+
 ## 编辑内容
 
 - [首页自述](content/home.md) 中的 `InlineLink` 会带上图标和链接。
@@ -31,6 +44,4 @@ draft: true
 ---
 ```
 
-`kind` 取 `tech` 或 `life`。可选的 `project` 填作品 ID，例如 `blog`。仅当 `draft: false` 且构建时已到发布日期，文章才会进入页面和 RSS。定时文章到期后需要重新构建。
-
-发布前将环境变量 `SITE_URL` 设置为正式站点地址（含 https://），供 RSS 生成绝对链接。未设置时优先使用 Vercel 生产域名，本地回退到开发地址。
+`kind` 取 `tech` 或 `life`。可选的 `project` 填作品 ID，例如 `blog`。仅当 `draft: false` 且构建时已到发布日期，文章才会公开显示。定时文章到期后需要重新构建。

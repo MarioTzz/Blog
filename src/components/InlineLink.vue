@@ -12,9 +12,7 @@ const links = {
 const props = defineProps<{ name: keyof typeof links }>()
 const link = computed(() => {
   const entry = links[props.name]
-  return 'repo' in entry
-    ? { ...entry, href: site.github + '/' + entry.repo }
-    : { ...entry, name: props.name }
+  return 'repo' in entry ? { ...entry, href: site.github + '/' + entry.repo } : { ...entry, name: props.name }
 })
 </script>
 

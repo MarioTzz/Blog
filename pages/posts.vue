@@ -10,7 +10,9 @@ const posts = usePosts()
     <h1>Blog</h1>
     <ul>
       <li v-for="post in posts" :key="post.path">
-        <h2><RouterLink :to="post.path">{{ post.title }}</RouterLink></h2>
+        <h2>
+          <RouterLink :to="post.path">{{ post.title }}</RouterLink>
+        </h2>
         <p>{{ post.description }}</p>
         <time :datetime="post.date">{{ formatDate(post.date) }} · {{ post.kind === 'tech' ? '技术' : '生活' }}</time>
       </li>

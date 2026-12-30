@@ -4,7 +4,9 @@ import { drawLandscape } from './landscape'
 
 const canvas = ref<HTMLCanvasElement>()
 let dispose: (() => void) | undefined
-onMounted(() => { dispose = drawLandscape(canvas.value!) })
+onMounted(() => {
+  dispose = drawLandscape(canvas.value!)
+})
 onUnmounted(() => dispose?.())
 </script>
 
@@ -16,15 +18,15 @@ onUnmounted(() => dispose?.())
 /* Only the lower 67.5% of the 3:1 print contains ink. */
 :global(#app:has(> .landscape)) {
   --print-width: max(100vw, min(184vw, 720px));
-  --print-align: .22;
-  padding-bottom: calc(var(--print-width) * .225 + 10px);
+  --print-align: 0.22;
+  padding-bottom: calc(var(--print-width) * 0.225 + 10px);
 }
 /* On short laptop screens the curl fits alongside the text column. */
 @media (min-width: 75rem) and (max-height: 54rem) {
   :global(#app:has(> .landscape)) {
     --print-width: max(100vw, 75vw + 32rem);
     --print-align: 1;
-    padding-bottom: calc(var(--print-width) * .1 + 12px);
+    padding-bottom: calc(var(--print-width) * 0.1 + 12px);
   }
 }
 .landscape {

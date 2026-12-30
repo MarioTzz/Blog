@@ -7,7 +7,9 @@ function toggle(event: MouseEvent) {
     root.dataset.theme = theme
     try {
       localStorage.setItem('jazzen:theme', theme)
-    } catch { /* Storage may be unavailable in private browsing. */ }
+    } catch {
+      /* Storage may be unavailable in private browsing. */
+    }
   }
 
   if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -32,18 +34,27 @@ function toggle(event: MouseEvent) {
 </template>
 
 <style>
-.theme-toggle .sun { display: var(--show-light) }
-.theme-toggle .moon { display: var(--show-dark) }
+.theme-toggle .sun {
+  display: var(--show-light);
+}
+.theme-toggle .moon {
+  display: var(--show-dark);
+}
 
-::view-transition-old(root), ::view-transition-new(root) {
+::view-transition-old(root),
+::view-transition-new(root) {
   mix-blend-mode: normal;
   animation: none;
 }
 ::view-transition-new(root) {
-  animation: reveal-theme 500ms cubic-bezier(.25,.65,.3,1);
+  animation: reveal-theme 500ms cubic-bezier(0.25, 0.65, 0.3, 1);
 }
 @keyframes reveal-theme {
-  from { clip-path: circle(0 at var(--origin)) }
-  to { clip-path: circle(var(--radius) at var(--origin)) }
+  from {
+    clip-path: circle(0 at var(--origin));
+  }
+  to {
+    clip-path: circle(var(--radius) at var(--origin));
+  }
 }
 </style>

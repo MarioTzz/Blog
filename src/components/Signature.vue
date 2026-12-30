@@ -1,11 +1,5 @@
 <template>
-  <svg
-    viewBox="0 0 260 126"
-    aria-hidden="true"
-    focusable="false"
-    fill="currentColor"
-    class="signature"
-  >
+  <svg viewBox="0 0 260 126" aria-hidden="true" focusable="false" fill="currentColor" class="signature">
     <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
       <path
         class="initial"
@@ -54,16 +48,18 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .initial, .letters {
+  .initial,
+  .letters {
     stroke-dasharray: 1 1.1;
-    animation: write 800ms cubic-bezier(.28, .12, .6, 1) both;
+    animation: write 800ms cubic-bezier(0.28, 0.12, 0.6, 1) both;
   }
 
   .letters {
-    animation: write 1.1s cubic-bezier(.27, .09, .64, 1) 760ms both;
+    animation: write 1.1s cubic-bezier(0.27, 0.09, 0.64, 1) 760ms both;
   }
 
-  .initial-ink, .letters-ink {
+  .initial-ink,
+  .letters-ink {
     animation: settle 220ms ease-out 670ms both;
   }
 
@@ -73,12 +69,20 @@
 }
 
 @keyframes write {
-  from { stroke-dashoffset: 1.05; }
-  to { stroke-dashoffset: 0; }
+  from {
+    stroke-dashoffset: 1.05;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 @keyframes settle {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 </style>

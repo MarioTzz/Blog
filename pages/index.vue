@@ -16,19 +16,16 @@ const recent = [posts.find(p => p.kind === 'tech'), posts.find(p => p.kind === '
       最近写了
       <template v-for="(post, i) in recent" :key="post.path">
         <span v-if="i">和</span>
-        <RouterLink :to="post.path">{{ post.title }}<i class="i-ri-arrow-right-up-line" aria-hidden="true" /></RouterLink>
+        <RouterLink :to="post.path">
+          {{ post.title }}<i class="i-ri-arrow-right-up-line" aria-hidden="true" />
+        </RouterLink>
       </template>
     </p>
     <section class="flow-in socials">
       <h2>Find me on</h2>
-      <div class="flex items-center gap-7">
-        <a :href="site.github" target="_blank" rel="noopener">
-          <i class="i-ri-github-fill" aria-hidden="true" />GitHub
-        </a>
-        <a href="/feed.xml" target="_blank" rel="noopener">
-          <i class="i-ri-rss-fill" aria-hidden="true" />RSS
-        </a>
-      </div>
+      <a :href="site.github" target="_blank" rel="noopener">
+        <i class="i-ri-github-fill" aria-hidden="true" />GitHub
+      </a>
     </section>
   </div>
 </template>
