@@ -178,19 +178,9 @@ main i.i-ri-arrow-right-up-line {
   display: inline-block;
   line-height: 1.45;
 }
-.intro .phrase {
-  display: inline-block;
-  max-width: 100%;
-}
-.intro p + p,
-.latest {
-  margin-top: 1.25em;
-}
 .intro p + p {
+  margin-top: 1.25em;
   line-height: 2.24;
-}
-.latest a {
-  margin-left: 0.36em;
 }
 .socials {
   margin-top: 2em;
@@ -300,11 +290,8 @@ time,
   .intro {
     animation-delay: 0.07s;
   }
-  .latest {
-    animation-delay: 0.14s;
-  }
   .socials {
-    animation-delay: 0.21s;
+    animation-delay: 0.14s;
   }
   @keyframes appear {
     from {
@@ -367,11 +354,6 @@ time,
   .intro p {
     text-wrap: balance;
   }
-  .latest a {
-    display: inline-block;
-    max-width: 100%;
-    text-wrap: balance;
-  }
   .article h1 {
     font-size: clamp(1.375rem, 6.5vw, 1.625rem);
   }
@@ -382,8 +364,5 @@ time,
   }
   .intro p:first-child {
     text-wrap: pretty;
-  }
-  .latest a {
-    margin-left: 0;
   }
 }
